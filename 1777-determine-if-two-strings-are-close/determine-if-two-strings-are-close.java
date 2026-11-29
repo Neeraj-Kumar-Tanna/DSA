@@ -27,7 +27,7 @@ class Solution {
       HashMap<Integer , Integer> map2 = new HashMap<>();
       for(int i = 0 ; i < 26 ; i++){
         if((freq1[i] != 0 && freq2[i] == 0) || (freq2[i] != 0 && freq1[i] == 0)) return false;
-        
+
         if(freq1[i] != 0){
           map1.put(freq1[i] , map1.getOrDefault(freq1[i] , 0)+1);
         }
@@ -38,11 +38,12 @@ class Solution {
 
       if(map1.size() != map2.size()) return false;
 
-      for(int cur : map1.keySet()){
-        if(!map2.containsKey(cur)) return false;
+      // for(int cur : map1.keySet()){
+      //   if(!map2.containsKey(cur)) return false;
 
-        if(map1.get(cur) != map2.get(cur)) return false;
-      }
+      //   if(map1.get(cur) != map2.get(cur)) return false;
+      // }
+      if(!map1.equals(map2)) return false; 
 
       return true;
 
