@@ -2,32 +2,68 @@ class Solution {
     public int candy(int[] ratings) {
       int len = ratings.length;
 
-      int left[] = new int[len];
-      left[0] = 1;
-      for(int i = 1 ; i<len ; i++){
-        if(ratings[i-1] < ratings[i]){
-          left[i] = left[i-1]+1;
-        }
-        else{
-          left[i] = 1;
-        }
-      }
-
-      int prev = 1;
-      int sum = Math.max(prev , left[len-1]);
-
-      for(int i = len-2 ; i >= 0 ; i--){
-        if(ratings[i] > ratings[i+1]){
-          prev = prev+1;
-        }
-        else{
-          prev = 1;
+      int i = 1;
+      int sum = 1;
+      while(i < len){
+        if(ratings[i-1] == ratings[i]){
+          sum += 1;
+          i++;
+          continue;
         }
 
-        sum += Math.max(prev , left[i]);
+        int peak = 2;
+        while(i < len && ratings[i-1] < ratings[i]){
+          sum += peak;
+          peak++;
+          i++;
+        }
+
+        int down = 1;
+        while(i < len && ratings[i-1] > ratings[i]){
+          sum += down;
+          down++;
+          i++;
+        }
+        peak--;
+
+        if(down > peak){
+          sum += (down - peak);
+        }
       }
 
       return sum;
+
+
+      // Approach - 2 --------------------------
+
+      // int len = ratings.length;
+
+      // int left[] = new int[len];
+      // left[0] = 1;
+      // for(int i = 1 ; i<len ; i++){
+      //   if(ratings[i-1] < ratings[i]){
+      //     left[i] = left[i-1]+1;
+      //   }
+      //   else{
+      //     left[i] = 1;
+      //   }
+      // }
+
+      // int prev = 1;
+      // int sum = Math.max(prev , left[len-1]);
+
+      // for(int i = len-2 ; i >= 0 ; i--){
+      //   if(ratings[i] > ratings[i+1]){
+      //     prev = prev+1;
+      //   }
+      //   else{
+      //     prev = 1;
+      //   }
+
+      //   sum += Math.max(prev , left[i]);
+      // }
+
+      // return sum;
 
 
 
