@@ -22,15 +22,15 @@ class Solution {
         // System.out.println("------------");
         // System.out.println("pref : " + pref[i+1] + "suf : " + suff[i+1]);
 
-        long f = (pref[i+1])/(i+1);
+        // long f = (pref[i+1])/(i+1);
 
-        long s = i != len-1 ? (suff[i+1])/(len-i-1) : 0;
+        // long s = i != len-1 ? (suff[i+1])/(len-i-1) : 0;
         // System.out.println("f : " + f + " s : " + s);
 
-        int avg = (int)Math.abs(f-s);
+        // int avg = (int)Math.abs(f-s);
         // System.out.println("avg : "+ avg);
 
-        // int avg = Math.abs(pref[i+1]/(i+1) - suff[i+1]/(len-i-1));
+        int avg = (int)Math.abs(pref[i+1]/(i+1) - (i != len-1 ? suff[i+1]/(len-i-1) : 0));
         if(min > avg){
           min = avg;
           res = i;
