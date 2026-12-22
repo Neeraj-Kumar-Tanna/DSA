@@ -13,12 +13,18 @@ class Solution {
         }
       }
 
-      String res = "";
+
+      StringBuilder sb = new StringBuilder();
       while(q.size() > 0){
-        res = q.peek() + res;
+        sb.insert(0 , q.peek());
         q.pop();
       }
+      // String res = "";
+      // while(q.size() > 0){
+      //   res = q.peek() + res;
+      //   q.pop();
+      // }
 
-      return res;
+      return sb.toString();
     }
 }
