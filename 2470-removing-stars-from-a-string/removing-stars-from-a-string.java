@@ -5,18 +5,28 @@ class Solution {
       int cnt= 0;
       StringBuilder sb = new StringBuilder();
 
-      for(int i =len-1 ; i >= 0 ; i--){
+      for(int i = 0 ; i < len ; i++){
         char ch = s.charAt(i);
-        if(ch == '*'){
-          cnt++;
+        if(ch == '*' && sb.length() > 0){
+          sb.deleteCharAt(sb.length()-1);
         }
         else{
-          if(cnt > 0) cnt--;
-          else{
-            sb.insert(0 , ch);
-          }
+          sb.append(ch);
         }
       }
+
+      // for(int i =len-1 ; i >= 0 ; i--){
+      //   char ch = s.charAt(i);
+      //   if(ch == '*'){
+      //     cnt++;
+      //   }
+      //   else{
+      //     if(cnt > 0) cnt--;
+      //     else{
+      //       sb.insert(0 , ch);
+      //     }
+      //   }
+      // }
 
       return sb.toString();
 
