@@ -19,9 +19,33 @@
 
 class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
+
       List<Integer> res = new ArrayList<>();
-      inorder(root , res);
+      Deque<TreeNode> q = new ArrayDeque<>();
+
+      while(true){
+        if(root == null){
+          if(q.isEmpty()) break;
+
+          res.add(q.peek().val);
+          root = q.pop().right;
+        }
+        else{
+          q.push(root);
+          root = root.left;
+        }
+      }
+
       return res;
+
+
+
+
+      //----Recursion Approach-----------
+
+      // List<Integer> res = new ArrayList<>();
+      // inorder(root , res);
+      // return res;
     }
 
     private static void inorder(TreeNode root , List<Integer> res){
