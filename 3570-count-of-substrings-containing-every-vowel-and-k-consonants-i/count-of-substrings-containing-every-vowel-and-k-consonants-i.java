@@ -21,13 +21,10 @@ class Solution {
         else{
           mp.put('x' , mp.getOrDefault('x' , 0)+1);
         }
-
         p2++;
 
         if(valid(mp)){
-
           if(mp.get('x') > k){
-
             while(p1 < p2 && mp.get('x') > k){
               char val = word.charAt(p1);
 
@@ -41,51 +38,20 @@ class Solution {
             }
 
             if(valid(mp)){
-              // cnt++;
               HashMap<Character , Integer> dup_mp = new HashMap<>(mp);
               int dup_p1 = p1;
               cnt += checkPrevSub(dup_p1 , k , word , dup_mp);
-
-            // while(valid(dup_mp) && dup_mp.get('x') == k){
-            //   char dup_ch = word.charAt(dup_p1);
-            //   if(vowel(dup_ch)){
-            //     dup_mp.put(dup_ch , dup_mp.get(dup_ch)-1);
-            //   }
-            //   else{
-            //     dup_mp.put('x' , dup_mp.get('x')-1);
-            //   }
-            //   cnt++;
-            //   dup_p1++;
-            // }
-
             }
           }
           else if(mp.get('x') == k){
-            // cnt++;
-            
             HashMap<Character , Integer> dup_mp = new HashMap<>(mp);
             int dup_p1 = p1;
             cnt += checkPrevSub(dup_p1 , k , word , dup_mp);
-            // while( valid(dup_mp) && dup_mp.get('x') == k){
-            //   char dup_ch = word.charAt(dup_p1);
-            //   if(vowel(dup_ch)){
-            //     dup_mp.put(dup_ch , dup_mp.get(dup_ch)-1);
-            //   }
-            //   else{
-            //     dup_mp.put('x' , dup_mp.get('x')-1);
-            //   }
-            //   cnt++;
-            //   dup_p1++;
-            // }
           }
         }
       }
 
       return cnt;
-
-
-
-
 
 
 
