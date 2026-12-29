@@ -34,7 +34,7 @@ class Solution {
           if(root.right != null) q.offerLast(root.right);
         }
 
-        if(li.size() > 0) res.add(li);
+        res.add(li);
       }
 
       return res;
