@@ -15,9 +15,33 @@
  */
 class Solution {
     public List<Integer> postorderTraversal(TreeNode root) {
+      // Approach -----Stack------
+
       List<Integer> res = new ArrayList<>();
-      postOrder(root , res);
+      Deque<TreeNode> q = new ArrayDeque<>();
+
+      while(true){
+        if(root == null){
+          if(q.isEmpty()) break;
+          root = q.pop().left;
+        }
+        else{
+          res.add(root.val);
+          q.push(root);
+          root = root.right;
+        }
+      }
+
+      Collections.reverse(res);
+
       return res;
+
+
+      // Approach- Recursion ----------
+
+      // List<Integer> res = new ArrayList<>();
+      // postOrder(root , res);
+      // return res;
     }
 
     private void postOrder(TreeNode root , List<Integer> res){
