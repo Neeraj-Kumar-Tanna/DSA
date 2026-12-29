@@ -15,26 +15,48 @@
  */
 class Solution {
     public List<Integer> postorderTraversal(TreeNode root) {
-      // Approach -----Stack------
+      if(root == null){
+        return new ArrayList<>();
+      }
+      Deque<TreeNode> st1 = new ArrayDeque<>();
+      Deque<TreeNode> st2 = new ArrayDeque<>();
 
-      List<Integer> res = new ArrayList<>();
-      Deque<TreeNode> q = new ArrayDeque<>();
+      st1.push(root);
 
-      while(true){
-        if(root == null){
-          if(q.isEmpty()) break;
-          root = q.pop().left;
-        }
-        else{
-          res.add(root.val);
-          q.push(root);
-          root = root.right;
-        }
+      while(!st1.isEmpty()){
+        root = st1.pop();
+        st2.push(root);
+        if(root.left != null) st1.push(root.left);
+        if(root.right != null) st1.push(root.right);
       }
 
-      Collections.reverse(res);
+      List<Integer> res = new ArrayList<>();
+      while(!st2.isEmpty()){
+        res.add(st2.pop().val);
+      }
 
       return res;
+
+      // Approach -----1.find Mid-Right-Left 2.  reverse the res list------
+
+      // List<Integer> res = new ArrayList<>();
+      // Deque<TreeNode> q = new ArrayDeque<>();
+
+      // while(true){
+      //   if(root == null){
+      //     if(q.isEmpty()) break;
+      //     root = q.pop().left;
+      //   }
+      //   else{
+      //     res.add(root.val);
+      //     q.push(root);
+      //     root = root.right;
+      //   }
+      // }
+
+      // Collections.reverse(res);
+
+      // return res;
 
 
       // Approach- Recursion ----------
