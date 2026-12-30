@@ -32,7 +32,6 @@ class Solution {
 
       if(Math.abs(left-right) > 1) return -1;
 
-
-      return 1 + Math.max(bal(root.left) , bal(root.right));
+      return 1 + Math.max(left , right);
     }
 }
